@@ -1,0 +1,626 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Bake & Bites</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: quiet single-column storefront. Wordmark header, airy hero, combo picker panel, photo-led product grid, one-page checkout ending in a WhatsApp order message. */
+:root {
+  --bg: #F5ECE6;
+  --surface: #FCF7F3;
+  --tile: #E8D8CD;
+  --soft: #EDDDD3;
+  --blush: #E6C9BC;
+  --fg: #3B2E2A;
+  --muted: #6F5F57;
+  --line: #E5D6CB;
+  --accent: #8B5E50;
+  --accent-fg: #FFF9F5;
+  --err: #A33D35;
+  --font-display: 'Jost', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1E1714; --surface: #271E1A; --tile: #33261F; --soft: #2D221D; --fg: #F0E4DC; --muted: #B3A096;
+    --line: #3A2D26; --accent: #D9A99A; --accent-fg: #2A1812; --err: #F0958B; --blush: #4A332B;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1E1714; --surface: #271E1A; --tile: #33261F; --soft: #2D221D; --fg: #F0E4DC; --muted: #B3A096;
+  --line: #3A2D26; --accent: #D9A99A; --accent-fg: #2A1812; --err: #F0958B; --blush: #4A332B;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 120px;
+}
+.wrap { max-width: 960px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
+p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.muted { color: var(--muted); }
+
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 24px 0; }
+.brand { font-family: var(--font-display); font-weight: 500; font-size: 1.15rem; letter-spacing: 0.06em; }
+.status { font-size: 0.82rem; color: var(--muted); }
+.status i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 8px; vertical-align: middle; }
+
+.hero { position: relative; isolation: isolate; display: grid; gap: 40px; align-items: center; padding: clamp(24px, 6vw, 72px) 0 clamp(40px, 8vw, 80px); }
+@media (min-width: 760px) { .hero { grid-template-columns: 1.05fr 1fr; gap: 56px; } }
+.hero::before { content: ""; position: absolute; z-index: -1; right: 0; top: 50%; width: min(460px, 80vw); aspect-ratio: 1; transform: translateY(-50%); border-radius: 50%; background: var(--blush); opacity: 0.6; }
+.hero .eyebrow { margin-bottom: 18px; }
+.hero h1 { font-size: clamp(2.5rem, 10vw, 4.9rem); line-height: 1.02; font-weight: 300; letter-spacing: -0.025em; }
+.hero h1 em { font-style: normal; font-weight: 500; color: var(--accent); }
+.lede { color: var(--muted); max-width: 40ch; margin: 22px 0 28px; font-size: 1.05rem; }
+.cta { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.link { color: var(--fg); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 3px; font-weight: 500; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+.facts span { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 0.82rem; color: var(--muted); }
+.arches { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(10px, 2.5vw, 18px); align-items: end; max-width: 460px; width: 100%; justify-self: center; }
+.arch { border-radius: 999px 999px 20px 20px; overflow: hidden; background: var(--tile); min-width: 0; }
+.arch img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.arch:nth-child(1) { aspect-ratio: 3 / 4.4; }
+.arch:nth-child(2) { aspect-ratio: 3 / 5.6; }
+@media (prefers-reduced-motion: no-preference) {
+  .arch { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .arch:nth-child(2) { animation-delay: 0.14s; }
+}
+@keyframes rise { from { transform: translateY(18px); } to { transform: none; } }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; cursor: pointer; text-decoration: none;
+  background: var(--accent); color: var(--accent-fg); font-weight: 500; padding: 14px 26px; border-radius: 999px; }
+.btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+.btn:hover { filter: brightness(1.05); }
+.btn[disabled] { opacity: 0.45; cursor: not-allowed; filter: none; }
+
+.section-head { margin: 0 0 24px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.section-head h2 { font-size: 1.6rem; font-weight: 400; letter-spacing: -0.01em; }
+.section-head p { color: var(--muted); font-size: 0.9rem; }
+
+/* Combo */
+.combo { background: var(--soft); border-radius: 20px; padding: clamp(20px, 5vw, 36px); margin-bottom: clamp(40px, 8vw, 72px); }
+.eyebrow { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.combo h2 { font-size: clamp(1.7rem, 5vw, 2.3rem); font-weight: 400; letter-spacing: -0.01em; }
+.combo .sub { color: var(--muted); margin: 8px 0 24px; max-width: 46ch; }
+.cgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 6px 28px; }
+.crow { display: flex; align-items: center; gap: 12px; padding: 8px 0; min-width: 0; }
+.crow img { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; flex: none; background: var(--tile); }
+.cname { flex: 1; min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+.cfoot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 24px; }
+.prog { display: flex; align-items: center; gap: 14px; font-size: 0.9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.dots { display: flex; gap: 6px; }
+.dot { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--accent); }
+.dot.on { background: var(--accent); }
+#cmsg { margin-top: 14px; min-height: 1.4em; font-size: 0.88rem; color: var(--muted); }
+
+.stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.stepper button { width: 36px; height: 36px; border: 0; background: transparent; cursor: pointer; font-size: 1.15rem; border-radius: 50%; }
+.stepper button:hover { background: var(--tile); }
+.stepper output { min-width: 28px; text-align: center; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* Produk */
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
+@media (min-width: 720px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; } }
+.card { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ph { aspect-ratio: 4 / 5; border-radius: 999px 999px 18px 18px; overflow: hidden; background: var(--tile); margin-bottom: 8px; }
+.ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card h3 { font-size: 1.15rem; font-weight: 500; }
+.desc { color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
+.price { font-variant-numeric: tabular-nums; margin-top: 4px; }
+.price span { color: var(--muted); font-size: 0.85rem; }
+.card .stepper { align-self: flex-start; margin-top: 6px; }
+
+/* Checkout */
+#checkout { margin-top: clamp(56px, 10vw, 96px); max-width: 640px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: clamp(18px, 4vw, 28px); }
+.panel + .panel { margin-top: 16px; }
+.panel h3 { font-size: 1.15rem; font-weight: 500; margin-bottom: 18px; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; min-width: 0; }
+.field:last-child { margin-bottom: 0; }
+label.lbl { font-size: 0.88rem; font-weight: 500; }
+.hint { color: var(--muted); font-size: 0.85rem; }
+input[type=text], input[type=tel], input[type=date], textarea {
+  width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; min-width: 0; }
+textarea { min-height: 84px; resize: vertical; }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 10px; }
+.opt { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--line); border-radius: 14px; padding: 14px; cursor: pointer; background: var(--bg); min-width: 0; }
+.opt:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.opt input { margin-top: 5px; accent-color: var(--accent); }
+.opt b { display: block; font-weight: 500; }
+.opt small { color: var(--muted); }
+.payinfo { margin-top: 16px; border-radius: 14px; background: var(--soft); padding: 18px; font-size: 0.92rem; }
+.payinfo > * + * { margin-top: 12px; }
+.amt { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.amt span { color: var(--muted); }
+.amt b { font-family: var(--font-display); font-weight: 500; font-size: 1.7rem; font-variant-numeric: tabular-nums; width: 100%; }
+.copy { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 14px; font-size: 0.82rem; cursor: pointer; }
+.payinfo .btn { width: 100%; }
+.payinfo img { display: block; width: 100%; max-width: 260px; border-radius: 12px; background: #fff; margin-inline: auto; }
+.payinfo .cap { text-align: center; color: var(--muted); font-size: 0.85rem; }
+
+.lines { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.line { display: flex; justify-content: space-between; gap: 12px; font-variant-numeric: tabular-nums; }
+.line span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.line.total { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 4px; font-weight: 500; font-size: 1.2rem; }
+.line.sub { color: var(--muted); font-size: 0.92rem; }
+.err { color: var(--err); font-size: 0.88rem; margin: 12px 0 0; }
+.submit { margin-top: 18px; width: 100%; }
+
+.steps { list-style: none; padding: 0; margin: 0 0 18px; display: flex; flex-direction: column; gap: 10px; counter-reset: s; }
+.steps li { counter-increment: s; display: flex; gap: 12px; }
+.steps li::before { content: counter(s); flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); font-weight: 500; font-size: 0.85rem; display: grid; place-items: center; }
+pre.msg { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-body); font-size: 0.9rem; margin: 0 0 16px; max-width: 100%; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--surface); border-top: 1px solid var(--line);
+  padding: 12px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.bar .in { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.bar b { font-variant-numeric: tabular-nums; font-weight: 500; }
+.bar small { display: block; color: var(--muted); }
+
+footer { margin-top: 72px; padding: 24px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; }
+footer .link { color: var(--fg); }
+@media (prefers-reduced-motion: no-preference) { .btn, .opt, .stepper button { transition: background 0.2s, border-color 0.2s, filter 0.2s; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand" id="brand"></div>
+    <div class="status"><i></i>Tempahan Raya dibuka</div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Kuih raya · Pasir Gudang, Johor</p>
+      <h1>Manis untuk <em>meja raya</em> anda.</h1>
+      <p class="lede">Enam pilihan kuih. Tempah terus dari rumah, dan tempahan anda sampai ke WhatsApp kami.</p>
+      <div class="cta">
+        <a class="btn" href="#combo">Tempah sekarang</a>
+        <a class="link" href="#kuih">Lihat kuih</a>
+      </div>
+      <div class="facts" id="facts"></div>
+    </div>
+    <div class="arches" aria-hidden="true">
+      <div class="arch"><img src="images/sarang.jpg" alt=""></div>
+      <div class="arch"><img src="images/cornflakes.jpg" alt=""></div>
+    </div>
+  </section>
+
+  <section class="combo" id="combo">
+    <p class="eyebrow">Combo</p>
+    <h2 id="comboTitle"></h2>
+    <p class="sub" id="comboSub"></p>
+    <div class="cgrid" id="cgrid"></div>
+    <div class="cfoot">
+      <div class="prog"><div class="dots" id="dots" aria-hidden="true"></div><span id="cstat"></span></div>
+      <button class="btn" type="button" id="cadd" disabled></button>
+    </div>
+    <p id="cmsg" role="status"></p>
+  </section>
+
+  <section id="kuih">
+    <div class="section-head">
+      <h2>Satu-satu</h2>
+      <p id="unitNote"></p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="checkout" hidden>
+    <div class="section-head"><h2>Tempahan anda</h2></div>
+    <form id="form" novalidate>
+      <div class="panel">
+        <h3>Maklumat anda</h3>
+        <div class="field">
+          <label class="lbl" for="name">Nama</label>
+          <input type="text" id="name" autocomplete="name">
+        </div>
+        <div class="field">
+          <label class="lbl" for="phone">No. telefon</label>
+          <input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="012-345 6789">
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Penghantaran</h3>
+        <div class="opts" id="methods">
+          <label class="opt"><input type="radio" name="method" value="cod"><span><b>COD</b><small id="codNote"></small></span></label>
+          <label class="opt"><input type="radio" name="method" value="pickup"><span><b>Ambil sendiri</b><small>Tiada caj</small></span></label>
+        </div>
+        <div id="codBox" hidden style="margin-top:16px">
+          <div class="field">
+            <label class="lbl" for="address">Alamat penghantaran</label>
+            <textarea id="address" autocomplete="street-address"></textarea>
+          </div>
+        </div>
+        <div id="pickupBox" hidden style="margin-top:16px">
+          <p class="hint" id="pickupAddr"></p>
+        </div>
+        <div class="field" style="margin-top:16px">
+          <label class="lbl" for="date" id="dateLbl">Tarikh pilihan</label>
+          <input type="date" id="date">
+        </div>
+        <div class="field">
+          <label class="lbl" for="note">Catatan (tidak wajib)</label>
+          <input type="text" id="note" placeholder="Contoh: hantar waktu petang">
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Kaedah bayaran</h3>
+        <div class="opts" id="pays"></div>
+        <div class="payinfo" id="payinfo" hidden></div>
+      </div>
+
+      <div class="panel">
+        <h3>Ringkasan</h3>
+        <div class="lines" id="summary"></div>
+        <p class="err" id="err" role="alert" hidden></p>
+        <button class="btn submit" type="submit">Sediakan tempahan</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="sent" hidden style="margin-top:56px;max-width:640px">
+    <div class="panel">
+      <h3>Satu langkah lagi: hantar di WhatsApp</h3>
+      <ol class="steps" id="steps"></ol>
+      <pre class="msg" id="msg"></pre>
+      <div class="actions">
+        <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Buka WhatsApp</a>
+        <button class="btn ghost" type="button" id="copyMsg">Salin mesej</button>
+        <button class="btn ghost" type="button" id="back">Ubah tempahan</button>
+      </div>
+      <p class="hint" id="copied" style="margin-top:12px" role="status"></p>
+    </div>
+  </section>
+
+  <footer><span id="foot"></span><a class="link" id="waLink" href="#" target="_blank" rel="noopener">Hubungi di WhatsApp</a></footer>
+</div>
+
+<div class="bar" id="bar" hidden>
+  <div class="in">
+    <div><b id="barTotal"></b><small id="barCount"></small></div>
+    <a class="btn" href="#checkout" id="go">Teruskan</a>
+  </div>
+</div>
+
+<script>
+/* Ubah bahagian SHOP ini untuk nama kedai, harga, nombor WhatsApp dan maklumat bayaran. */
+const SHOP = {
+  name: 'Bake & Bites',
+  whatsapp: '601121648985',
+  deliveryFee: 5,
+  combo: { size: 6, price: 100, label: 'Combo 6 balang' },
+  pickupAddress: 'Alamat ambil sendiri: No 85, Jalan Ciku 32, Taman Kota Masai, 81700 Pasir Gudang, Johor.',
+  payee: 'ANIS UMAIRAH BINTI ABD AZIZ',
+  pay: {
+    cash: { label: 'Tunai', small: 'Bayar semasa terima atau ambil' },
+    toyyib: {
+      label: 'Pindahan bank (ToyyibPay)', small: 'Online banking FPX atau DuitNow QR',
+      link: 'https://toyyibpay.com/Bake-Bite-Order-Payment', linkLabel: 'Buka halaman bayaran',
+      fixed: Object.fromEntries([18, 23, 36, 41, 54, 59, 72, 77, 90, 95, 100, 105].map(n => [n, 'https://toyyibpay.com/Bake-Bite-Order-Payment' + n])),
+      note: 'Halaman ToyyibPay memaparkan caj adminnya sendiri. Semak jumlah sebelum menekan Proceed.'
+    },
+    tng: {
+      label: "Touch 'n Go / DuitNow QR", small: 'Imbas QR atau guna pautan',
+      link: 'https://payment.tngdigital.com.my/sc/bDLonq3fdK', linkLabel: "Bayar dengan Touch 'n Go",
+      qr: 'images/duitnow-qr.png',
+      note: "Imbas dengan app Touch 'n Go atau mana-mana app bank yang ada DuitNow QR."
+    }
+  },
+  products: [
+    { id: 'sarang', img: 'images/sarang.jpg', name: 'Sarang semut', desc: 'Kuih bersarang berongga, manis dan rangup.', price: 18, unit: 'balang' },
+    { id: 'cornflakes', img: 'images/cornflakes.jpg', name: 'Biskut cornflakes', desc: 'Biskut cornflakes rangup dan manis.', price: 18, unit: 'balang' },
+    { id: 'nenas', img: 'images/nenas.jpg', name: 'Tart nenas', desc: 'Pastri lembut berinti nenas, manis dan masam.', price: 18, unit: 'balang' },
+    { id: 'dahlia', img: 'images/dahlia.jpg', name: 'Biskut dahlia', desc: 'Biskut berbentuk bunga dahlia yang cantik.', price: 18, unit: 'balang' },
+    { id: 'nutella', img: 'images/nutella.jpg', name: 'Tart Nutella', desc: 'Tart lembut dengan inti coklat Nutella.', price: 18, unit: 'balang' },
+    { id: 'pistachio', img: 'images/pistachio.jpg', name: 'Pistachio tart', desc: 'Tart dengan inti pistachio.', price: 18, unit: 'balang' }
+  ]
+};
+
+const $ = s => document.querySelector(s);
+const rm = n => 'RM ' + (Number.isInteger(n) ? n : n.toFixed(2));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const COMBO = SHOP.combo;
+const qty = {};
+const combo = {};
+let checkoutVisible = false;
+let lastMsg = '';
+
+const basePrice = Math.min(...SHOP.products.map(p => p.price));
+const saving = Math.max(0, COMBO.size * basePrice - COMBO.price);
+
+$('#brand').textContent = SHOP.name;
+$('#foot').textContent = SHOP.name + ' · Tempahan disahkan melalui WhatsApp';
+$('#waLink').href = 'https://wa.me/' + SHOP.whatsapp;
+$('#pickupAddr').textContent = SHOP.pickupAddress;
+$('#codNote').textContent = 'Caj ' + rm(SHOP.deliveryFee);
+['COD ' + rm(SHOP.deliveryFee), 'Ambil sendiri percuma', COMBO.label + ' ' + rm(COMBO.price)].forEach(t => {
+  const s = document.createElement('span'); s.textContent = t; $('#facts').append(s);
+});
+$('#unitNote').textContent = rm(basePrice) + ' sebalang';
+$('#comboTitle').textContent = COMBO.size + ' balang, ' + rm(COMBO.price);
+$('#comboSub').textContent = 'Pilih mana-mana ' + COMBO.size + ' rasa dan tekan sekali sahaja.' + (saving ? ' Jimat ' + rm(saving) + ' berbanding beli satu-satu.' : '');
+$('#cadd').textContent = 'Tambah combo · ' + rm(COMBO.price);
+
+/* Combo */
+const cgrid = $('#cgrid');
+SHOP.products.forEach(p => {
+  const r = document.createElement('div');
+  r.className = 'crow';
+  r.innerHTML =
+    '<img src="' + esc(p.img) + '" alt="" loading="lazy"><span class="cname">' + esc(p.name) + '</span>' +
+    '<div class="stepper" role="group" aria-label="Combo: ' + esc(p.name) + '">' +
+    '<button type="button" data-c="' + p.id + '" data-d="-1" aria-label="Kurang">−</button>' +
+    '<output id="c-' + p.id + '">0</output>' +
+    '<button type="button" data-c="' + p.id + '" data-d="1" aria-label="Tambah">+</button></div>';
+  cgrid.append(r);
+});
+for (let i = 0; i < COMBO.size; i++) { const d = document.createElement('span'); d.className = 'dot'; $('#dots').append(d); }
+const comboCount = () => Object.values(combo).reduce((a, b) => a + b, 0);
+function renderCombo() {
+  const n = comboCount();
+  SHOP.products.forEach(p => { $('#c-' + p.id).textContent = combo[p.id] || 0; });
+  [...$('#dots').children].forEach((d, i) => d.classList.toggle('on', i < n));
+  $('#cstat').textContent = n + ' / ' + COMBO.size + ' dipilih';
+  $('#cadd').disabled = n !== COMBO.size;
+}
+cgrid.addEventListener('click', e => {
+  const b = e.target.closest('button[data-c]');
+  if (!b) return;
+  const id = b.dataset.c, d = Number(b.dataset.d);
+  if (d > 0 && comboCount() >= COMBO.size) return;
+  combo[id] = Math.max(0, (combo[id] || 0) + d);
+  $('#cmsg').textContent = '';
+  renderCombo();
+});
+$('#cadd').addEventListener('click', () => {
+  if (comboCount() !== COMBO.size) return;
+  SHOP.products.forEach(p => {
+    if (combo[p.id]) qty[p.id] = Math.min(99, (qty[p.id] || 0) + combo[p.id]);
+    combo[p.id] = 0;
+  });
+  renderCombo();
+  update();
+  $('#cmsg').textContent = 'Combo ditambah ke troli. Anda boleh teruskan atau pilih satu lagi.';
+});
+
+/* Produk */
+const grid = $('#grid');
+SHOP.products.forEach(p => {
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.innerHTML =
+    '<div class="ph"><img src="' + esc(p.img) + '" alt="' + esc(p.name) + '" loading="lazy"></div>' +
+    '<h3>' + esc(p.name) + '</h3><p class="desc">' + esc(p.desc) + '</p>' +
+    '<div class="price">' + rm(p.price) + '<span> / ' + esc(p.unit) + '</span></div>' +
+    '<div class="stepper" role="group" aria-label="Kuantiti ' + esc(p.name) + '">' +
+    '<button type="button" data-id="' + p.id + '" data-d="-1" aria-label="Kurang">−</button>' +
+    '<output id="q-' + p.id + '">0</output>' +
+    '<button type="button" data-id="' + p.id + '" data-d="1" aria-label="Tambah">+</button></div>';
+  grid.append(card);
+});
+grid.addEventListener('click', e => {
+  const b = e.target.closest('button[data-id]');
+  if (!b) return;
+  const id = b.dataset.id;
+  qty[id] = Math.max(0, Math.min(99, (qty[id] || 0) + Number(b.dataset.d)));
+  update();
+});
+
+/* Bayaran */
+const pays = $('#pays');
+Object.keys(SHOP.pay).forEach(k => {
+  const p = SHOP.pay[k];
+  const l = document.createElement('label');
+  l.className = 'opt';
+  l.innerHTML = '<input type="radio" name="pay" value="' + k + '"><span><b>' + esc(p.label) + '</b><small>' + esc(p.small) + '</small></span>';
+  pays.append(l);
+});
+
+const method = () => (document.querySelector('input[name=method]:checked') || {}).value || '';
+const payKey = () => (document.querySelector('input[name=pay]:checked') || {}).value || '';
+
+function totals() {
+  let gross = 0, count = 0;
+  const units = [];
+  const items = SHOP.products.filter(p => qty[p.id] > 0).map(p => {
+    const q = qty[p.id]; gross += q * p.price; count += q;
+    for (let i = 0; i < q; i++) units.push(p.price);
+    return { p, q, line: q * p.price };
+  });
+  const groups = Math.floor(count / COMBO.size);
+  units.sort((a, b) => b - a);
+  let discount = 0;
+  for (let g = 0; g < groups; g++) {
+    const sum = units.slice(g * COMBO.size, (g + 1) * COMBO.size).reduce((a, b) => a + b, 0);
+    discount += Math.max(0, sum - COMBO.price);
+  }
+  const sub = gross - discount;
+  const fee = method() === 'cod' ? SHOP.deliveryFee : 0;
+  return { items, gross, discount, groups, sub, count, fee, total: sub + fee };
+}
+
+function update() {
+  SHOP.products.forEach(p => { $('#q-' + p.id).textContent = qty[p.id] || 0; });
+  const t = totals();
+  $('#checkout').hidden = t.count === 0;
+  $('#barTotal').textContent = rm(t.sub);
+  $('#barCount').textContent = t.count + ' balang dalam troli';
+  $('#bar').hidden = t.count === 0 || checkoutVisible || !$('#sent').hidden;
+  const s = $('#summary');
+  s.innerHTML = '';
+  t.items.forEach(i => {
+    s.insertAdjacentHTML('beforeend', '<div class="line"><span>' + i.q + ' × ' + esc(i.p.name) + '</span><span>' + rm(i.line) + '</span></div>');
+  });
+  if (t.count) {
+    s.insertAdjacentHTML('beforeend', '<div class="line sub"><span>Jumlah kuih</span><span>' + rm(t.gross) + '</span></div>');
+    if (t.discount) s.insertAdjacentHTML('beforeend', '<div class="line sub"><span>' + esc(COMBO.label) + (t.groups > 1 ? ' × ' + t.groups : '') + '</span><span>−' + rm(t.discount) + '</span></div>');
+    const need = COMBO.size - (t.count % COMBO.size);
+    if (need < COMBO.size) s.insertAdjacentHTML('beforeend', '<p class="hint" style="margin-bottom:6px">Tambah ' + need + ' balang lagi untuk harga ' + esc(COMBO.label) + ' ' + rm(COMBO.price) + '.</p>');
+    s.insertAdjacentHTML('beforeend', '<div class="line sub"><span>Penghantaran</span><span>' + (method() ? (t.fee ? rm(t.fee) : 'Percuma') : '—') + '</span></div>');
+    s.insertAdjacentHTML('beforeend', '<div class="line total"><span>Jumlah</span><span>' + rm(t.total) + '</span></div>');
+  }
+  showPay();
+}
+
+document.addEventListener('change', e => {
+  if (e.target.name === 'method') {
+    const m = method();
+    $('#codBox').hidden = m !== 'cod';
+    $('#pickupBox').hidden = m !== 'pickup';
+    $('#dateLbl').textContent = m === 'cod' ? 'Tarikh hantar pilihan' : 'Tarikh ambil pilihan';
+    update();
+  }
+  if (e.target.name === 'pay') showPay();
+});
+
+function showPay() {
+  const k = payKey(), box = $('#payinfo');
+  if (!k) { box.hidden = true; return; }
+  const p = SHOP.pay[k], t = totals();
+  box.hidden = false;
+  box.innerHTML = '';
+  if (k === 'cash') {
+    box.textContent = 'Bayar tunai semasa anda terima atau ambil kuih.';
+    return;
+  }
+  const amt = document.createElement('div');
+  amt.className = 'amt';
+  const lab = document.createElement('span'); lab.textContent = 'Jumlah perlu dibayar';
+  const cp = document.createElement('button');
+  cp.type = 'button'; cp.className = 'copy'; cp.textContent = 'Salin jumlah';
+  cp.addEventListener('click', () => copyText(t.total.toFixed(2), cp));
+  const val = document.createElement('b'); val.textContent = rm(t.total);
+  amt.append(lab, cp, val);
+  box.append(amt);
+
+  const intro = document.createElement('p');
+  const fixedLink = p.fixed && p.fixed[String(t.total)];
+  intro.textContent = (fixedLink ? 'Jumlah sudah ditetapkan pada halaman bayaran.' : 'Masukkan jumlah ini semasa membayar.') + ' Penerima: ' + SHOP.payee + '.';
+  box.append(intro);
+
+  if (p.link) {
+    const a = document.createElement('a');
+    a.href = fixedLink || p.link; a.target = '_blank'; a.rel = 'noopener';
+    a.className = 'btn'; a.textContent = p.linkLabel;
+    box.append(a);
+  }
+  if (p.qr) {
+    const im = document.createElement('img');
+    im.src = p.qr; im.alt = 'Kod QR DuitNow dan Touch \'n Go';
+    box.append(im);
+  }
+  if (p.note) {
+    const n = document.createElement('p'); n.className = 'cap'; n.textContent = p.note;
+    box.append(n);
+  }
+  const after = document.createElement('p');
+  after.className = 'cap';
+  after.textContent = 'Selepas membayar, hantar tangkapan skrin bukti di WhatsApp.';
+  box.append(after);
+}
+
+function copyText(text, btn) {
+  const orig = btn ? btn.textContent : '';
+  const flash = msg => { if (btn) { btn.textContent = msg; setTimeout(() => { btn.textContent = orig; }, 1600); } };
+  const fail = () => { flash('Salin manual'); $('#copied').textContent = 'Salin tidak berjaya. Tekan lama pada teks untuk menyalin.'; };
+  try {
+    navigator.clipboard.writeText(text).then(() => flash('Disalin'), fail);
+  } catch (e) { fail(); }
+}
+
+/* Tarikh minimum ialah hari ini */
+(function () {
+  const d = new Date();
+  $('#date').min = new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+})();
+
+/* Hantar */
+$('#form').addEventListener('submit', e => {
+  e.preventDefault();
+  const err = $('#err');
+  const t = totals();
+  const name = $('#name').value.trim();
+  const phone = $('#phone').value.trim();
+  const m = method(), pk = payKey();
+  const address = $('#address').value.trim();
+  const date = $('#date').value;
+  const note = $('#note').value.trim();
+  let problem = '';
+  if (!t.count) problem = 'Pilih sekurang-kurangnya satu kuih.';
+  else if (!name) problem = 'Sila isi nama anda.';
+  else if (!/^(\+?60|0)1\d{8,9}$/.test(phone.replace(/[\s-]/g, ''))) problem = 'Nombor telefon tidak sah. Contoh: 012-345 6789.';
+  else if (!m) problem = 'Pilih COD atau ambil sendiri.';
+  else if (m === 'cod' && !address) problem = 'Sila isi alamat penghantaran.';
+  else if (!date) problem = 'Pilih tarikh hantar atau ambil.';
+  else if (!pk) problem = 'Pilih kaedah bayaran.';
+  err.hidden = !problem;
+  err.textContent = problem;
+  if (problem) return;
+
+  const id = 'BB-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+  const when = new Date(date + 'T00:00:00').toLocaleDateString('ms-MY', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const lines = [
+    '*Tempahan baharu ' + id + '*',
+    'Nama: ' + name,
+    'Telefon: ' + phone,
+    '',
+    ...t.items.map(i => i.q + ' x ' + i.p.name + ' (' + rm(i.line) + ')'),
+    '',
+    'Jumlah kuih: ' + rm(t.gross),
+    ...(t.discount ? [COMBO.label + ': -' + rm(t.discount)] : []),
+    'Penghantaran: ' + (m === 'cod' ? 'COD' + (t.fee ? ' (' + rm(t.fee) + ')' : ' (percuma)') : 'Ambil sendiri'),
+    ...(m === 'cod' ? ['Alamat: ' + address] : []),
+    (m === 'cod' ? 'Tarikh hantar: ' : 'Tarikh ambil: ') + when,
+    'Bayaran: ' + SHOP.pay[pk].label,
+    '*Jumlah: ' + rm(t.total) + '*'
+  ];
+  if (note) lines.push('Catatan: ' + note);
+  lastMsg = lines.join('\n');
+
+  $('#msg').textContent = lastMsg;
+  $('#wa').href = 'https://wa.me/' + SHOP.whatsapp + '?text=' + encodeURIComponent(lastMsg);
+  const steps = $('#steps');
+  steps.innerHTML = '';
+  const todo = ['Tekan Buka WhatsApp. Mesej tempahan sudah siap ditulis.', 'Tekan Hantar di WhatsApp. Tempahan belum sampai kepada kami selagi anda belum menekan Hantar.'];
+  if (pk !== 'cash') todo.push('Selepas membayar, hantar tangkapan skrin bukti bayaran dalam sembang yang sama.');
+  todo.forEach(s => { const li = document.createElement('li'); li.textContent = s; steps.append(li); });
+  $('#copied').textContent = '';
+  $('#sent').hidden = false;
+  $('#checkout').hidden = true;
+  $('#bar').hidden = true;
+  $('#sent').scrollIntoView();
+});
+
+$('#copyMsg').addEventListener('click', e => copyText(lastMsg, e.currentTarget));
+$('#back').addEventListener('click', () => {
+  $('#sent').hidden = true;
+  update();
+  $('#checkout').scrollIntoView();
+});
+$('#go').addEventListener('click', e => {
+  e.preventDefault();
+  $('#checkout').scrollIntoView();
+});
+
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(en => {
+    checkoutVisible = en[0].isIntersecting;
+    update();
+  }, { threshold: 0.05 }).observe($('#checkout'));
+}
+renderCombo();
+update();
+</script>
+
+</body></html>
